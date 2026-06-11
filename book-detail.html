@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sách - BookStore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header của trang chi tiết sách -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" aria-label="BookStore trang chủ">BookStore</a>
+
+            <form class="header-search" id="searchForm" role="search">
+                <input type="search" id="searchInput" placeholder="Tìm sách, tác giả..." aria-label="Tìm kiếm sách">
+                <button type="submit">Tìm</button>
+            </form>
+
+            <nav class="main-nav" aria-label="Menu chính">
+                <a href="index.html#gioi-thieu" class="nav-link">Trang chủ</a>
+                <a href="index.html#sach-noi-bat" class="nav-link">Sách nổi bật</a>
+                <a href="index.html#sach-moi" class="nav-link">Sách mới</a>
+                <a href="index.html#lien-he" class="nav-link">Liên hệ</a>
+            </nav>
+
+            <button type="button" class="cart-button" id="cartOpenButton" aria-label="Mở giỏ hàng">
+                <span class="cart-icon" aria-hidden="true">&#128722;</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <div class="auth-actions" aria-label="Tài khoản">
+                <span class="user-greeting" id="userGreeting" hidden></span>
+                <button type="button" class="outline-button" id="loginOpenButton">Đăng nhập</button>
+                <button type="button" class="primary-button small-button" id="registerOpenButton">Đăng ký</button>
+                <button type="button" class="outline-button" id="logoutButton" hidden>Đăng xuất</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Trang giới thiệu đầy đủ về một quyển sách -->
+        <section class="detail-section">
+            <div class="container detail-layout">
+                <article class="detail-card">
+                    <div class="detail-cover-panel">
+                        <img id="detailCover" src="images/bookstore-cover.svg" alt="Bìa sách BookStore" class="detail-cover">
+                    </div>
+
+                    <div class="detail-content">
+                        <p class="section-label" id="detailCategory">Thể loại</p>
+                        <h1 id="detailTitle">Tên sách</h1>
+                        <p class="detail-author" id="detailAuthor">Tác giả</p>
+                        <p class="detail-price" id="detailPrice">0đ</p>
+
+                        <div class="detail-actions">
+                            <button type="button" class="outline-button detail-cart-button" id="detailAddCartButton">Thêm vào giỏ hàng</button>
+                        </div>
+
+                        <div class="detail-meta">
+                            <span id="detailAge">Lứa tuổi</span>
+                            <span id="detailPages">Số trang</span>
+                            <span id="detailPublisher">Nhà xuất bản</span>
+                        </div>
+
+                        <h2>Giới thiệu sách</h2>
+                        <p id="detailDescription"></p>
+
+                        <h2>Nội dung nổi bật</h2>
+                        <ul id="detailHighlights" class="detail-highlights"></ul>
+
+                        <a class="outline-button back-link" href="index.html#sach-noi-bat">Quay lại danh sách sách</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Phần thanh toán cho quyển sách đang xem -->
+        <section class="checkout-section" aria-labelledby="checkoutTitle">
+            <div class="container checkout-layout">
+                <div class="checkout-login-notice" id="checkoutLoginNotice">
+                    <p class="section-label">Đặt mua</p>
+                    <h2>Đăng nhập để đặt mua</h2>
+                    <p>Bạn cần đăng nhập trước khi nhập số điện thoại và địa chỉ giao hàng.</p>
+                    <button type="button" class="primary-button" id="checkoutLoginButton">Đăng nhập để đặt mua</button>
+                </div>
+
+                <form class="checkout-form" id="checkoutForm" hidden>
+                    <p class="section-label">Đặt mua</p>
+                    <h2 id="checkoutTitle">Thông tin giao hàng</h2>
+                    <p class="account-note">Tài khoản: <strong id="checkoutAccountName"></strong></p>
+
+                    <label for="checkoutPhone">Số điện thoại</label>
+                    <input type="tel" id="checkoutPhone" placeholder="Nhập số điện thoại" required>
+
+                    <label for="checkoutAddress">Địa chỉ giao hàng</label>
+                    <textarea id="checkoutAddress" rows="4" placeholder="Nhập địa chỉ nhận sách" required></textarea>
+
+                    <label for="checkoutQuantity">Số lượng</label>
+                    <input type="number" id="checkoutQuantity" min="1" value="1" required>
+
+                    <button type="submit" class="primary-button">Xác nhận đặt mua</button>
+                    <p class="form-message" id="checkoutMessage" aria-live="polite"></p>
+                </form>
+
+                <aside class="order-summary" aria-label="Tóm tắt đơn hàng">
+                    <h2>Tóm tắt đơn hàng</h2>
+                    <div class="summary-row">
+                        <span>Sách</span>
+                        <strong id="summaryTitle">Tên sách</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Đơn giá</span>
+                        <strong id="summaryPrice">0đ</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Số lượng</span>
+                        <strong id="summaryQuantity">1</strong>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Tổng tiền</span>
+                        <strong id="summaryTotal">0đ</strong>
+                    </div>
+                    <p>Đơn hàng sẽ được xác nhận sau khi bạn gửi thông tin thanh toán.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hộp đăng nhập/đăng ký dùng chung trên trang chi tiết -->
+    <div class="modal-overlay" id="authModal" hidden>
+        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button type="button" class="modal-close" id="modalCloseButton" aria-label="Đóng">x</button>
+            <h2 id="authTitle">Đăng nhập</h2>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="showLoginTab">Đăng nhập</button>
+                <button type="button" class="auth-tab" id="showRegisterTab">Đăng ký</button>
+            </div>
+
+            <form class="auth-form" id="loginForm">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="Nhập email" required>
+
+                <label for="loginPassword">Mật khẩu</label>
+                <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+
+                <button type="submit" class="primary-button">Đăng nhập</button>
+            </form>
+
+            <form class="auth-form" id="registerForm" hidden>
+                <label for="registerName">Họ tên</label>
+                <input type="text" id="registerName" placeholder="Nhập họ tên" required>
+
+                <label for="registerEmail">Email</label>
+                <input type="email" id="registerEmail" placeholder="Nhập email" required>
+
+                <label for="registerPassword">Mật khẩu</label>
+                <input type="password" id="registerPassword" placeholder="Tạo mật khẩu" required>
+
+                <button type="submit" class="primary-button">Tạo tài khoản</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>BookStore</strong> - Cửa hàng sách trực tuyến</p>
+            <p>Email: bookstore@example.com</p>
+            <p>Số điện thoại: 0901 234 567</p>
+            <p>&copy; 2026 BookStore. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script src="js/books.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/book-detail.js"></script>
+</body>
+</html>

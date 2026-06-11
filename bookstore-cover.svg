@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title desc">
+  <title id="title">Bìa sách BookStore</title>
+  <desc id="desc">Bìa sách tối giản chỉ có chữ BookStore</desc>
+  <rect width="600" height="800" fill="#0b63ce"/>
+  <rect x="54" y="62" width="492" height="676" rx="26" fill="#ffffff"/>
+  <rect x="92" y="104" width="416" height="592" rx="18" fill="#eaf3ff" stroke="#0b63ce" stroke-width="8"/>
+  <text x="300" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" fill="#0b63ce">BookStore</text>
+  <line x1="158" y1="430" x2="442" y2="430" stroke="#0b63ce" stroke-width="10" stroke-linecap="round"/>
+  <text x="300" y="504" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#082f66">SACH CHON LOC</text>
+</svg>
